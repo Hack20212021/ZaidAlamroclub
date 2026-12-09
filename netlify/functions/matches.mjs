@@ -55,12 +55,13 @@ async function api(base, path, key) {
   const j = await r.json();
   const err = j.errors && (Array.isArray(j.errors) ? j.errors.length : Object.keys(j.errors).length);
   if (!r.ok || err) throw new Error(JSON.stringify(j.errors || r.status));
-  return j.response || [];
+  const rem = parseInt(r.headers.get('x-ratelimit-requests-remaining'), 10);
+  return { rows: j.response || [], remaining: Number.isFinite(rem) ? rem : null };
 }
 
 async function football(date, key) {
-  const rows = await api(FOOT, `/fixtures?date=${date}&timezone=${encodeURIComponent(TZ)}`, key);
-  return rows.map(f => {
+  const { rows, remaining } = await api(FOOT, `/fixtures?date=${date}&timezone=${encodeURIComponent(TZ)}`, key);
+  const list = rows.map(f => {
     const cat = fbCat(f.league);
     if (!cat) return null;
     const s = f.fixture.status.short;
@@ -72,14 +73,16 @@ async function football(date, key) {
       home: { name: f.teams.home.name, logo: f.teams.home.logo },
       away: { name: f.teams.away.name, logo: f.teams.away.logo },
       status, label, score: g.home == null ? '' : `${g.home} - ${g.away}`,
+      short: s, elapsed: f.fixture.status.elapsed ?? null,
       ch: channel(cat, f.league.country)
     };
   }).filter(Boolean);
+  return { list, remaining };
 }
 
 async function basketball(date, key) {
-  const rows = await api(BASK, `/games?date=${date}&timezone=${encodeURIComponent(TZ)}`, key);
-  return rows.map(g => {
+  const { rows, remaining } = await api(BASK, `/games?date=${date}&timezone=${encodeURIComponent(TZ)}`, key);
+  const list = rows.map(g => {
     const l = g.league || {}, country = (g.country || {}).name;
     const keep = l.id === 12 || l.id === 120 || ARAB[country] || /arab|fiba world cup/i.test(l.name || '');
     if (!keep) return null;
@@ -96,6 +99,7 @@ async function basketball(date, key) {
       ch: channel('bb', country, l.id)
     };
   }).filter(Boolean);
+  return { list, remaining };
 }
 
 export default async (req) => {
@@ -114,14 +118,25 @@ export default async (req) => {
   if (!allowed.includes(date)) return json({ error: 'تاريخ غير مسموح' }, 400, 'public, durable, s-maxage=3600');
 
   const [fb, bb] = await Promise.allSettled([football(date, key), basketball(date, key)]);
-  const matches = [...(fb.value || []), ...(bb.value || [])];
+  const matches = [...((fb.value || {}).list || []), ...((bb.value || {}).list || [])];
   const errors = [fb, bb].filter(x => x.status === 'rejected').map(x => String(x.reason && x.reason.message));
   if (!matches.length && errors.length === 2) return json({ error: errors }, 502, 'public, durable, s-maxage=120');
 
-  // اليوم: تحديث كل 20 دقيقة (72 طلبًا يوميًا لكل رياضة). أمس وغدًا: كل 6 ساعات.
-  const ttl = date === allowed[1] ? 1200 : 21600;
+  // أمس وغدًا: كل 6 ساعات.
+  // اليوم: أثناء وجود مباريات مباشرة يوزّع الطلبات المتبقية من الحصة اليومية بالتساوي حتى منتصف الليل (UTC)
+  // بحيث لا تنفد الحصة أبدًا، وبحد أدنى 3 دقائق. بدون مباريات مباشرة: كل 30 دقيقة.
+  let ttl = 21600;
+  if (date === allowed[1]) {
+    const rems = [fb, bb].map(x => x.value && x.value.remaining).filter(n => Number.isFinite(n));
+    const remaining = rems.length ? Math.min(...rems) : 10;
+    const now = new Date();
+    const toMidnight = (Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now) / 1000;
+    const spread = Math.ceil(toMidnight / Math.max(remaining - 10, 1)); // نترك 10 طلبات احتياطًا
+    const live = matches.some(m => m.status === 'live');
+    ttl = live ? Math.max(180, spread) : Math.max(1800, spread);
+  }
   return json({ date, updated: new Date().toISOString(), matches, errors }, 200,
-    `public, durable, s-maxage=${ttl}, stale-while-revalidate=300`);
+    `public, durable, s-maxage=${ttl}, stale-while-revalidate=60`);
 };
 
 export const config = { path: '/api/matches' };
