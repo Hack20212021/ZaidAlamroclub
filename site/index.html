@@ -280,7 +280,7 @@ const DEMO_N=[
 const CATS=['الكل','لاعبين','منتخبات','أندية','انتقالات','إصابات'];
 const CAT_COL={'لاعبين':'#c2185b','منتخبات':'#8a1538','أندية':'#5b2d90','انتقالات':'#1c4fd8','إصابات':'#c62828'};
 
-let day=0,comp='all',scope='all',cat='الكل',q='',matches=[],news=[],liveM=false,liveN=false;
+let day=0,comp='all',scope='all',cat='الكل',q='',matches=[],news=[],liveM=false,liveN=false,fetchedAt=0;
 try{comp=localStorage.getItem('mt-comp')||'all'}catch(e){}
 if(!COMPS.some(c=>c.k===comp))comp='all';
 
@@ -301,7 +301,7 @@ async function loadMatches(){
   const r=await fetch('/api/matches?date='+qDate(day),{cache:'no-store'});
   if(!r.ok)throw 0;const j=await r.json();
   if(!Array.isArray(j.matches))throw 0;
-  matches=j.matches;liveM=true;
+  matches=j.matches;liveM=true;fetchedAt=Date.parse(j.updated)||Date.now();
   document.getElementById('mNote').textContent='المواعيد بتوقيت الدوحة. يتم تحديث النتائج تلقائيًا كل بضع دقائق'+(j.updated?' — آخر تحديث '+new Date(j.updated).toLocaleTimeString('ar-QA',{timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit'}):'')+'.';
  }catch(e){
   matches=DEMO_M.filter(m=>m.d===day);liveM=false;
@@ -316,6 +316,13 @@ async function loadNews(){
  renderNews();renderTicker();
 }
 
+/* يقدّر الدقيقة الحالية بين التحديثات حتى لا تبدو ثابتة */
+function liveMin(m){
+ if(m.status!=='live'||m.elapsed==null||!['1H','2H','ET'].includes(m.short))return '';
+ let e=m.elapsed+Math.floor((Date.now()-fetchedAt)/60000);
+ const cap=m.short==='1H'?45:m.short==='2H'?90:120;
+ return 'مباشر '+(e>cap?cap+'+':e)+"'";
+}
 function renderComps(){document.getElementById('comps').innerHTML=COMPS.map(c=>`<button class="chip" data-c="${c.k}" aria-pressed="${c.k===comp}">${esc(c.n)}</button>`).join('')}
 function renderBoard(){
  document.getElementById('dateLbl').textContent=dateText();
@@ -326,7 +333,7 @@ function renderBoard(){
  document.getElementById('board').innerHTML=keys.length?keys.map(g=>{
   const arr=groups.get(g);const col=(COMPS.find(c=>c.k===arr[0].comp)||{}).c||'#fff';
   return `<div class="grp"><h3><i style="background:${col}"></i>${esc(g)}</h3>${arr.sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(m=>{
-   const lab=m.label||(m.status==='live'?'مباشر الآن':m.status==='ft'?'انتهت':m.status==='off'?'مؤجلة':'لم تبدأ');
+   const lab=liveMin(m)||m.label||(m.status==='live'?'مباشر الآن':m.status==='ft'?'انتهت':m.status==='off'?'مؤجلة':'لم تبدأ');
    const c=CH[m.ch]||CH.bein;
    return `<div class="m ${m.status==='live'?'live':''}">
     <span class="t">${esc(m.time)}</span>
@@ -383,7 +390,8 @@ document.getElementById('f').addEventListener('submit',e=>{
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 renderComps();renderCats();renderCh();loadMatches();loadNews();
-setInterval(()=>{if(day===0&&!document.hidden&&liveM)loadMatches()},120000);
+setInterval(()=>{if(day===0&&!document.hidden&&liveM)loadMatches()},60000);
+setInterval(()=>{if(day===0&&!document.hidden&&liveM&&matches.some(m=>m.status==='live'))renderBoard()},30000);
 setInterval(()=>{if(!document.hidden&&liveN)loadNews()},900000);
 }
 </script>
