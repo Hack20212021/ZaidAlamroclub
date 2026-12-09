@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نادي زيد العمرو الرياضي</title>
+<meta name="claude:search" content="موقع رياضي عربي يعرض جدول المباريات اليومية في كأس العالم وكأس العالم للشباب وكرة القدم وكرة السلة والدوريات الأوروبية والعربية. فيه أخبار عالمية وعربية ومحلية عن اللاعبين والمنتخبات والأندية والانتقالات والإصابات، وروابط للقنوات والمنصات الرسمية للبث المباشر، ونموذج تواصل. تصميم بألوان عنابية دافئة مع لمسات مرجانية وذهبية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: حماسي وواضح كلوحة نتائج الملعب ليلة المباراة
+   IDEA: شاشة النقل التلفزيوني ليلة المباراة الكبرى
+   PICTURE: جدول مباريات اليوم نفسه، كبير، فوق خلفية عنابية متوهجة
+   COLOUR and TYPE: العنابي العميق، الأبيض العاجي، المرجاني والذهبي كلونين حادين؛ Lalezar للعناوين وTajawal للنص
+   LAYOUT: شريط علوي، لوحة المباريات، الأخبار، البث، التواصل، تذييل */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f5,#14070c);--ink:light-dark(#1d0a12,#f7eef1);--mute:light-dark(#6e5a62,#c9afb9);--card:light-dark(#fff,#1f0d14);--line:light-dark(#eadfe2,#3a1c27);--pitch:#7a1232;--pitch2:#4a0a1f;--chalk:#f4f7f2;--red:#e63e2a;--gold:#ffc53d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Tajawal",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lalezar","Tajawal",sans-serif;font-weight:400;letter-spacing:0;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto;scrollbar-width:thin}.scroll a,.scroll button{flex:none}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:#2a0612;color:var(--chalk);border-bottom:3px solid var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Lalezar";font-weight:400;font-size:24px;white-space:nowrap}
+.logo svg{width:36px;height:36px;flex:none}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 0 0 3px rgba(255,197,61,.25);flex:none}
+@media(max-width:600px){.avatar{width:40px;height:40px}}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.ticker{background:linear-gradient(90deg,var(--red),#c2185b);color:#fff;font-size:14px;overflow:hidden;white-space:nowrap}
+.ticker span{display:inline-block;padding:7px 0;animation:tick 45s linear infinite}
+@keyframes tick{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-width:600px){.nav{margin:0;width:100%}.logo{font-size:20px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#matches" aria-label="نادي زيد العمرو الرياضي">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f4f7f2"/><path d="M20 9l7 5-3 8h-8l-3-8z" fill="#4a0a1f"/><path d="M20 2v7M27 14l9-2M24 22l5 9M16 22l-5 9M13 14l-9-2" stroke="#4a0a1f" stroke-width="2"/></svg>
+      <img class="avatar" src="zaid.jpg" alt="زيد العمرو" width="48" height="48">
+      نادي زيد العمرو الرياضي
+    </a>
+    <nav class="nav scroll" aria-label="الأقسام">
+      <a href="#matches">المباريات</a><a href="#news">الأخبار</a><a href="#live">البث المباشر</a><a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><span id="tick"></span></div>
+</header>
+
+<style>
+.hero{background:radial-gradient(ellipse at 80% -20%,rgba(255,170,120,.45),transparent 50%),radial-gradient(ellipse at 0% 120%,rgba(255,197,61,.22),transparent 45%),repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 26px),linear-gradient(135deg,#3d0819,#7a1232 55%,#a3173f);color:var(--chalk);position:relative}
+.hero::before{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,var(--gold),var(--red));pointer-events:none}
+
+.hero .wrap{position:relative;z-index:1}
+.hhead{display:flex;flex-wrap:wrap;align-items:end;gap:16px;justify-content:space-between;margin-bottom:18px}
+.hhead h1{font-size:clamp(32px,5vw,52px)}
+.hhead p{margin:6px 0 0;color:#f6dbe2}
+.days{display:flex;gap:6px;background:rgba(0,0,0,.25);padding:5px;border-radius:12px}
+.days button{background:none;border:0;color:#f6e3e8;padding:0 16px;min-height:44px;border-radius:8px;font-weight:500}
+.days button[aria-pressed=true]{background:var(--gold);color:#3d0819;font-weight:700}
+.comps{display:flex;gap:8px;padding-bottom:6px;margin-bottom:14px}
+.comps .chip{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.2);color:#fff}
+.comps .chip[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.board{display:grid;gap:14px}
+.grp{background:rgba(38,5,16,.62);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+.grp h3{font-size:17px;padding:12px 16px;background:rgba(255,255,255,.06);display:flex;gap:10px;align-items:center}
+.grp h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+.m{display:grid;grid-template-columns:72px minmax(0,1fr) 92px minmax(0,1fr) 110px;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08)}
+.m .t{font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.team{display:flex;align-items:center;gap:10px;font-weight:500}
+.team.a{justify-content:flex-end;text-align:end}
+.crest img{width:26px;height:26px;object-fit:contain}.crest{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;flex:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.sc{text-align:center;font-family:"Lalezar";font-weight:400;font-size:24px;direction:ltr;white-space:nowrap}
+.st{font-size:12px;display:block;font-family:"Tajawal";color:#ecc3ce}
+.live .st{color:#ff8a80;font-weight:700}
+.live .st::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);border-radius:50%;margin-inline-end:5px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.watch{justify-self:end;display:inline-flex;align-items:center;gap:6px;background:var(--chalk);color:var(--pitch2);text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:0 14px;min-height:40px;white-space:nowrap}
+.watch.on{background:var(--red);color:#fff}
+.empty{padding:28px;text-align:center;color:#f6dbe2}
+.hero .note{color:#ecc3ce;margin-top:14px}
+@media(max-width:700px){.m{grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr);row-gap:6px}.m .t{grid-column:1/-1;font-size:15px;color:#f6dbe2}.watch{grid-column:1/-1;justify-self:stretch;justify-content:center}.team{flex-direction:column;gap:4px;text-align:center}.team.a{flex-direction:column-reverse}}
+</style>
+<section class="band hero" id="matches">
+  <div class="wrap">
+    <div class="hhead">
+      <div><h1>مباريات اليوم</h1><p id="dateLbl"></p></div>
+      <div class="days" role="group" aria-label="اليوم">
+        <button data-d="-1" aria-pressed="false">أمس</button>
+        <button data-d="0" aria-pressed="true">اليوم</button>
+        <button data-d="1" aria-pressed="false">غدًا</button>
+      </div>
+    </div>
+    <div class="comps scroll" id="comps" role="group" aria-label="البطولة"></div>
+    <div class="board" id="board" aria-live="polite"></div>
+    <p class="note" id="mNote">المواعيد بتوقيت الدوحة.</p>
+  </div>
+</section>
+
+<style>
+.news{background:var(--bg)}
+.nhead{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.scope{display:flex;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.scope button{border:0;background:none;color:var(--ink);padding:0 18px;min-height:44px;font-weight:500}
+.scope button[aria-pressed=true]{background:var(--pitch);color:#fff}
+.cats{display:flex;gap:8px;margin-bottom:20px;padding-bottom:4px}
+.search{width:100%;max-width:320px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:16px "Tajawal";background:var(--card);color:var(--ink)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.n{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.n .pic{height:120px;position:relative;overflow:hidden}
+.n .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.n .tag{position:absolute;top:10px;right:10px;background:var(--gold);color:#3d0819!important;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.n .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.n h3{font-size:19px}
+.n p{margin:0;color:var(--mute);font-size:15px}
+.n .meta{margin-top:auto;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.n.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.n.lead .pic{height:auto;min-height:220px}
+.n.lead h3{font-size:clamp(22px,3vw,30px)}
+@media(max-width:700px){.n.lead{display:flex}.n.lead .pic{min-height:160px}}
+</style>
+<section class="band news" id="news">
+  <div class="wrap">
+    <div class="nhead">
+      <h2>الأخبار</h2>
+      <div class="scope" role="group" aria-label="نطاق الأخبار">
+        <button data-s="all" aria-pressed="true">الكل</button>
+        <button data-s="عالمية" aria-pressed="false">عالمية</button>
+        <button data-s="عربية" aria-pressed="false">عربية</button>
+        <button data-s="محلية" aria-pressed="false">محلية</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px">
+      <input class="search" id="q" type="search" placeholder="ابحث عن لاعب أو نادٍ أو منتخب" aria-label="بحث في الأخبار">
+    </div>
+    <div class="cats scroll" id="cats" role="group" aria-label="التصنيف"></div>
+    <div class="ngrid" id="ngrid"></div>
+    <p class="note" id="nNote"></p>
+  </div>
+</section>
+
+<style>
+.live{background:linear-gradient(160deg,#2a0612,#4a0a1f);color:var(--chalk)}
+.live p.lead{color:#f6dbe2;max-width:62ch;margin:10px 0 22px}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px}
+.ch{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:transform .2s,background .2s}
+.ch:hover{transform:translateY(-3px);background:rgba(255,255,255,.1)}
+.ch b{font-size:19px;font-family:"Lalezar"}
+.ch span{font-size:14px;color:#ecc3ce}
+.ch em{font-style:normal;font-size:14px;font-weight:700;color:var(--gold);margin-top:auto}
+.dot{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.dot svg{width:22px;height:22px}
+.live .note{color:#e0b6c2;margin-top:16px}
+</style>
+<section class="band live" id="live">
+  <div class="wrap">
+    <h2>البث المباشر</h2>
+    <p class="lead">شاهد المباريات عبر القنوات والمنصات الناقلة الرسمية. زر «شاهد» بجانب كل مباراة يأخذك مباشرة إلى الجهة الناقلة لها.</p>
+    <div class="chs" id="chs"></div>
+    <p class="note">تختلف حقوق النقل حسب البطولة والدولة، وبعض المنصات تتطلب اشتراكًا.</p>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.mail{display:flex;align-items:center;gap:12px;margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);flex-wrap:wrap}
+.mail a{font-weight:700;direction:ltr;overflow-wrap:anywhere;text-decoration:none;color:var(--pitch)}
+:root[data-theme=dark] .mail a{color:#ff9a7f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mail a{color:#ff9a7f}}
+.btn{border:0;border-radius:10px;min-height:44px;padding:0 18px;font-weight:700;background:var(--red);color:#fff}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font:16px "Tajawal";padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;padding:14px;border-radius:10px;background:light-dark(#fde9e3,#3a1520);font-size:15px}
+.ok.show{display:block}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>تواصل معنا</h2>
+      <p style="color:var(--mute);margin:10px 0 0">لديك خبر، اقتراح، أو ملاحظة على نتيجة مباراة؟ راسلنا مباشرة على البريد أو عبر النموذج.</p>
+      <div class="mail">
+        <span>البريد الإلكتروني:</span>
+        <a id="mailA" href="mailto:ZH07019017963@gmail.com">ZH07019017963@gmail.com</a>
+        <button class="btn ghost" id="copyMail" type="button">نسخ</button>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2">
+        <label>الاسم<input id="fn" required autocomplete="name"></label>
+        <label>بريدك الإلكتروني<input id="fe" type="email" required autocomplete="email" dir="ltr"></label>
+      </div>
+      <label>الموضوع
+        <select id="fs"><option>اقتراح</option><option>خبر أو تصحيح</option><option>إعلان وتعاون</option><option>مشكلة في الموقع</option></select>
+      </label>
+      <label>الرسالة<textarea id="fm" required></textarea></label>
+      <button class="btn" type="submit">إرسال عبر البريد</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{background:#1c050d;color:#e0b6c2;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:16px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+</style>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>© <span id="yr"></span> نادي زيد العمرو الرياضي — كل ما يخص المباريات في مكان واحد</span>
+    <nav aria-label="روابط التذييل"><a href="#matches">المباريات</a><a href="#news">الأخبار</a><a href="#live">البث المباشر</a><a href="#contact">ZH07019017963@gmail.com</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+
+const CH={
+ bein:{n:'beIN SPORTS',d:'كأس العالم، الدوريات الأوروبية والعربية',u:'https://www.beinsports.com/ar-mena/',c:'#5b2d90'},
+ tod:{n:'TOD',d:'منصة beIN للبث عبر الإنترنت',u:'https://www.tod.tv/',c:'#e0115f'},
+ alkass:{n:'قنوات الكأس',d:'دوري نجوم قطر والبطولات القطرية',u:'https://www.alkass.net/',c:'#8a1538'},
+ shahid:{n:'شاهد',d:'الدوري السعودي وبطولات عربية',u:'https://shahid.mbc.net/',c:'#14a44d'},
+ ssc:{n:'SSC',d:'الرياضة السعودية',u:'https://www.ssc.sa/',c:'#0b6b3a'},
+ fifa:{n:'FIFA+',d:'بطولات فيفا للشباب والسيدات',u:'https://www.plus.fifa.com/',c:'#1c4fd8'},
+ nba:{n:'NBA League Pass',d:'كل مباريات دوري السلة الأمريكي',u:'https://www.nba.com/watch/league-pass-stream',c:'#c8102e'},
+ dazn:{n:'DAZN',d:'كرة القدم والملاكمة حسب الدولة',u:'https://www.dazn.com/',c:'#1a1a1a'}
+};
+const COMPS=[
+ {k:'all',n:'الكل'},{k:'wc',n:'كأس العالم',c:'#8a1538'},{k:'wcy',n:'كأس العالم للشباب',c:'#1c4fd8'},
+ {k:'eu',n:'الدوريات الأوروبية',c:'#5b2d90'},{k:'ar',n:'الدوريات العربية',c:'#0b6b3a'},
+ {k:'fb',n:'كرة القدم (ودية ودولية)',c:'#b5651d'},{k:'bb',n:'كرة السلة',c:'#e25b12'}
+];
+
+/* بيانات تجريبية تظهر فقط إذا لم يتوفر الاتصال بالخدمة الحية */
+const S=(d,k,l,t,a,ac,b,bc,st,sc,ch)=>({d,comp:k,league:l,time:t,home:{name:a,color:ac},away:{name:b,color:bc},status:st,score:sc,ch});
+const DEMO_M=[
+ S(0,'wc','كأس العالم — الملحق الدولي','17:00','قطر','#8a1538','نيوزيلندا','#111','live','1 - 0','bein'),
+ S(0,'wcy','كأس العالم للشباب تحت 20','15:00','المغرب','#c1272d','البرازيل','#f2c230','ft','2 - 1','fifa'),
+ S(0,'eu','الدوري الإنجليزي الممتاز','20:00','ليفربول','#c8102e','أرسنال','#db0007','live','2 - 2','bein'),
+ S(0,'eu','الدوري الإسباني','23:00','ريال مدريد','#3d195b','برشلونة','#a50044','soon','','bein'),
+ S(0,'ar','دوري نجوم قطر','18:30','السد','#1b1b1b','الدحيل','#6a1b2c','ft','3 - 1','alkass'),
+ S(0,'ar','دوري روشن السعودي','20:00','الهلال','#1d4ed8','النصر','#e8b100','live','0 - 1','shahid'),
+ S(0,'fb','مباراة ودية دولية','19:00','الأردن','#007a3d','تونس','#e70013','soon','','alkass'),
+ S(0,'bb','دوري كرة السلة الأمريكي NBA','03:30','لوس أنجلوس ليكرز','#552583','بوسطن سلتيكس','#007a33','soon','','nba'),
+ S(-1,'eu','الدوري الإيطالي','22:45','إنتر ميلان','#0b3d91','يوفنتوس','#111','ft','1 - 0','bein'),
+ S(1,'ar','دوري روشن السعودي','21:00','الاتحاد','#f2c230','الأهلي','#0b6b3a','soon','','shahid')
+];
+const DEMO_N=[
+ ['عالمية','انتقالات','نادٍ إنجليزي يقترب من حسم صفقة مهاجم شاب في يناير','مفاوضات متقدمة بين الناديين حول قيمة الانتقال.','منذ ساعة'],
+ ['عربية','منتخبات','المنتخب المغربي للشباب يتأهل بعد فوز مثير','هدف في الدقائق الأخيرة يمنح أشبال الأطلس بطاقة العبور.','منذ ساعتين'],
+ ['محلية','أندية','السد يعزز صدارته بفوز عريض على الدحيل','ثلاثية في الشوط الثاني تحسم القمة.','منذ 3 ساعات'],
+ ['عالمية','إصابات','إصابة عضلية تبعد نجم الوسط ثلاثة أسابيع','سيغيب عن مباراتين في دوري الأبطال.','منذ 4 ساعات'],
+ ['عربية','لاعبين','قائد الهلال يصل إلى هدفه المئة مع النادي','اللاعب يدخل قائمة الهدافين التاريخيين.','منذ 5 ساعات'],
+ ['محلية','منتخبات','العنابي يبدأ معسكره استعدادًا للملحق','الجهاز الفني يستدعي 26 لاعبًا.','اليوم']
+].map(n=>({scope:n[0],cat:n[1],title:n[2],desc:n[3],time:n[4],link:'',source:''}));
+const CATS=['الكل','لاعبين','منتخبات','أندية','انتقالات','إصابات'];
+const CAT_COL={'لاعبين':'#c2185b','منتخبات':'#8a1538','أندية':'#5b2d90','انتقالات':'#1c4fd8','إصابات':'#c62828'};
+
+let day=0,comp='all',scope='all',cat='الكل',q='',matches=[],news=[],liveM=false,liveN=false;
+try{comp=localStorage.getItem('mt-comp')||'all'}catch(e){}
+if(!COMPS.some(c=>c.k===comp))comp='all';
+
+const qDate=off=>{const d=new Date(Date.now()+off*864e5);return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Qatar',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)};
+function dateText(){const d=new Date(Date.now()+day*864e5);try{return d.toLocaleDateString('ar-QA',{timeZone:'Asia/Qatar',weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return d.toDateString()}}
+
+const crest=t=>{const lg=safeUrl(t.logo);const ini=esc((t.name||'?').trim().slice(0,1));
+ return lg?`<span class="crest" style="background:#fff"><img src="${esc(lg)}" alt="" loading="lazy" width="26" height="26" onerror="this.parentNode.textContent='${ini}';this.parentNode.style.background='#7a1232'"></span>`
+ :`<span class="crest" style="background:${esc(t.color||'#7a1232')}">${ini}</span>`};
+const icon=k=>k==='bb'
+ ?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13"/></svg>'
+ :'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>';
+
+async function loadMatches(){
+ const box=document.getElementById('board');
+ if(!matches.length)box.innerHTML='<div class="grp"><div class="empty">جارٍ تحميل المباريات…</div></div>';
+ try{
+  const r=await fetch('/api/matches?date='+qDate(day),{cache:'no-store'});
+  if(!r.ok)throw 0;const j=await r.json();
+  if(!Array.isArray(j.matches))throw 0;
+  matches=j.matches;liveM=true;
+  document.getElementById('mNote').textContent='المواعيد بتوقيت الدوحة. يتم تحديث النتائج تلقائيًا كل بضع دقائق'+(j.updated?' — آخر تحديث '+new Date(j.updated).toLocaleTimeString('ar-QA',{timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit'}):'')+'.';
+ }catch(e){
+  matches=DEMO_M.filter(m=>m.d===day);liveM=false;
+  document.getElementById('mNote').textContent='المواعيد بتوقيت الدوحة. تعرض الصفحة الآن بيانات تجريبية؛ تظهر المباريات الحقيقية تلقائيًا بعد رفع الموقع على Netlify وإضافة مفتاح الخدمة.';
+ }
+ renderBoard();renderTicker();
+}
+async function loadNews(){
+ try{const r=await fetch('/api/news',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.items)||!j.items.length)throw 0;news=j.items;liveN=true;
+  document.getElementById('nNote').textContent='العناوين من مصادرها الأصلية، والضغط على الخبر يفتحه في موقعه.';
+ }catch(e){news=DEMO_N;liveN=false;document.getElementById('nNote').textContent='الأخبار المعروضة نماذج تجريبية، وتتحول لأخبار حقيقية بعد رفع الموقع.'}
+ renderNews();renderTicker();
+}
+
+function renderComps(){document.getElementById('comps').innerHTML=COMPS.map(c=>`<button class="chip" data-c="${c.k}" aria-pressed="${c.k===comp}">${esc(c.n)}</button>`).join('')}
+function renderBoard(){
+ document.getElementById('dateLbl').textContent=dateText();
+ const list=matches.filter(m=>comp==='all'||m.comp===comp);
+ const groups=new Map();list.forEach(m=>{const k=m.league;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(m)});
+ const order=['wc','wcy','eu','ar','fb','bb'];
+ const keys=[...groups.keys()].sort((a,b)=>order.indexOf(groups.get(a)[0].comp)-order.indexOf(groups.get(b)[0].comp));
+ document.getElementById('board').innerHTML=keys.length?keys.map(g=>{
+  const arr=groups.get(g);const col=(COMPS.find(c=>c.k===arr[0].comp)||{}).c||'#fff';
+  return `<div class="grp"><h3><i style="background:${col}"></i>${esc(g)}</h3>${arr.sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(m=>{
+   const lab=m.label||(m.status==='live'?'مباشر الآن':m.status==='ft'?'انتهت':m.status==='off'?'مؤجلة':'لم تبدأ');
+   const c=CH[m.ch]||CH.bein;
+   return `<div class="m ${m.status==='live'?'live':''}">
+    <span class="t">${esc(m.time)}</span>
+    <span class="team a">${esc(m.home.name)}${crest(m.home)}</span>
+    <span class="sc">${m.status==='soon'||!m.score?'– : –':esc(m.score)}<span class="st">${esc(lab)}</span></span>
+    <span class="team">${crest(m.away)}${esc(m.away.name)}</span>
+    <a class="watch ${m.status==='live'?'on':''}" href="${c.u}" target="_blank" rel="noopener">▶ شاهد · ${esc(c.n)}</a>
+   </div>`}).join('')}</div>`}).join('')
+  :'<div class="grp"><div class="empty">لا توجد مباريات في هذه البطولة لهذا اليوم. جرّب بطولة أخرى أو يومًا آخر.</div></div>';
+}
+function newsPic(color,cat,i){
+ const k=cat==='إصابات'?'<path d="M150 40h40v30h30v40h-30v30h-40v-30h-30V70h30z" fill="rgba(255,255,255,.85)"/>'
+  :cat==='انتقالات'?'<path d="M90 70h120l-25-25M230 110H110l25 25" stroke="rgba(255,255,255,.85)" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  :'<circle cx="170" cy="90" r="42" fill="rgba(255,255,255,.9)"/><path d="M170 66l18 13-7 21h-22l-7-21z" fill="'+color+'"/>';
+ return `<svg viewBox="0 0 340 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${color}"/><stop offset="1" stop-color="#1c050d"/></linearGradient></defs><rect width="340" height="180" fill="url(#g${i})"/><circle cx="170" cy="90" r="70" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="2"/>${k}</svg>`;
+}
+function renderCats(){document.getElementById('cats').innerHTML=CATS.map(c=>`<button class="chip" data-k="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}
+function ago(t){const d=Date.parse(t);if(!d)return t||'';const m=Math.round((Date.now()-d)/6e4);if(m<60)return 'منذ '+Math.max(m,1)+' دقيقة';const h=Math.round(m/60);if(h<24)return 'منذ '+h+' ساعة';return 'منذ '+Math.round(h/24)+' يوم'}
+function renderNews(){
+ const qq=q.trim();
+ const list=news.filter(n=>(scope==='all'||n.scope===scope)&&(cat==='الكل'||n.cat===cat)&&(!qq||(n.title+' '+(n.desc||'')).includes(qq))).slice(0,24);
+ document.getElementById('ngrid').innerHTML=list.length?list.map((n,i)=>{
+  const link=safeUrl(n.link);const tag=link?'a':'article';
+  return `<${tag} class="n ${i===0?'lead':''}" ${link?`href="${esc(link)}" target="_blank" rel="noopener" style="text-decoration:none"`:''}>
+   <div class="pic">${newsPic(CAT_COL[n.cat]||'#7a1232',n.cat,i)}<span class="tag">${esc(n.cat)}</span></div>
+   <div class="body"><h3>${esc(n.title)}</h3>${n.desc?`<p>${esc(n.desc)}</p>`:''}<div class="meta"><span>${esc(n.source||('أخبار '+n.scope))}</span><span>${esc(ago(n.time))}</span></div></div>
+  </${tag}>`}).join(''):'<p class="note" style="font-size:16px">لا توجد أخبار مطابقة. غيّر التصنيف أو كلمة البحث.</p>';
+}
+function renderCh(){document.getElementById('chs').innerHTML=Object.values(CH).map(c=>`<a class="ch" href="${c.u}" target="_blank" rel="noopener"><span class="dot" style="background:${c.c}">${icon(c.n.includes('NBA')?'bb':'fb')}</span><b>${esc(c.n)}</b><span>${esc(c.d)}</span><em>انتقل للمشاهدة ←</em></a>`).join('')}
+function renderTicker(){
+ const a=matches.filter(m=>m.status!=='soon'&&m.score).slice(0,12).map(m=>`${m.home.name} ${m.score} ${m.away.name}`);
+ const b=news.slice(0,4).map(n=>n.title);
+ document.getElementById('tick').textContent=[...a,...b].join('   •   ')||'نادي زيد العمرو الرياضي — كل ما يخص المباريات في مكان واحد';
+}
+
+document.querySelector('.days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.d;document.querySelectorAll('.days button').forEach(x=>x.setAttribute('aria-pressed',x===b));matches=[];loadMatches()});
+document.getElementById('comps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;comp=b.dataset.c;try{localStorage.setItem('mt-comp',comp)}catch(er){}renderComps();renderBoard()});
+document.querySelector('.scope').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scope=b.dataset.s;document.querySelectorAll('.scope button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderNews()});
+document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;renderCats();renderNews()});
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value;renderNews()});
+
+const EMAIL='ZH07019017963@gmail.com';
+document.getElementById('copyMail').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(EMAIL);e.target.textContent='تم النسخ'}catch(er){e.target.textContent='انسخه يدويًا'}setTimeout(()=>e.target.textContent='نسخ',2000)});
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const $=id=>document.getElementById(id).value.trim();
+ const n=$('fn'),em=$('fe'),m=$('fm'),ok=document.getElementById('ok');
+ if(!n||!em||!m){ok.textContent='يرجى تعبئة الاسم والبريد والرسالة.';ok.classList.add('show');return}
+ const href=`mailto:${EMAIL}?subject=${encodeURIComponent('نادي زيد العمرو الرياضي — '+$('fs'))}&body=${encodeURIComponent(`الاسم: ${n}\nالبريد: ${em}\n\n${m}`)}`;
+ ok.innerHTML='';const a=document.createElement('a');a.href=href;a.textContent='افتح الرسالة في تطبيق البريد';a.style.fontWeight='700';
+ ok.append('رسالتك جاهزة. ',a,` — أو أرسلها مباشرة إلى ${EMAIL}`);ok.classList.add('show');
+ try{location.href=href}catch(er){}
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+renderComps();renderCats();renderCh();loadMatches();loadNews();
+setInterval(()=>{if(day===0&&!document.hidden&&liveM)loadMatches()},120000);
+setInterval(()=>{if(!document.hidden&&liveN)loadNews()},900000);
+}
+</script>
+</body>
+</html>
